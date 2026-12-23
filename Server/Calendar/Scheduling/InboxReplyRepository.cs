@@ -58,7 +58,7 @@ public partial class SchedulingRepository
         // scenario O -> no reference, one occurrence
         // scenario M -> no reference, multiple occurrences (not yet seen)
         // scenario A -> reference and one or more occurrences (not yet seen)
-        HashSet<string> toNotifyList = [];
+        HashSet<string> toNotifyList = [with(global::System.StringComparer.Ordinal)];
         if (inboxCalendar.Reference is not null)    // scenarios R and A
         {
             var replyResult = ApplyReply(organizerCalendar, inboxCalendar.Reference, attendee);
@@ -180,7 +180,7 @@ public partial class SchedulingRepository
     /// <returns></returns>
     private static HashSet<string> DetectNotification(List<RecurringComponent> organizerOccurrences, List<string> skipEmails)
     {
-        HashSet<string> toNotifyList = [];
+        HashSet<string> toNotifyList = [with(global::System.StringComparer.Ordinal)];
         foreach (var occ in organizerOccurrences)
         {
             foreach (var notifyAttendee in occ.Attendees.Value)

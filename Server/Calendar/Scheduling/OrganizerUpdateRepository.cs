@@ -23,9 +23,9 @@ public partial class SchedulingRepository
         var isCoreChanged = IsCoreSchedulingChanged(currentCalendar, beforeCalendar);
         if (isCoreChanged)
         {
-            currentCalendar.ResetParticipationStatus([organizerPrincipal.Email]);
+            currentCalendar.ResetParticipationStatus([with(global::System.StringComparer.Ordinal), organizerPrincipal.Email]);
         }
-        HashSet<string> notifiedAttendees = [organizerPrincipal.Email];
+        HashSet<string> notifiedAttendees = [with(global::System.StringComparer.Ordinal), organizerPrincipal.Email];
         var lcrc = new ListComparer<RecurringComponent>(currentCalendar.EnumOccurrences(), beforeCalendar.EnumOccurrences(), new RecurringComponentInstanceComparer());
         foreach (var rc in lcrc.Values.Where(ai => ai.Status != ListItemState.RightOnly))
         {

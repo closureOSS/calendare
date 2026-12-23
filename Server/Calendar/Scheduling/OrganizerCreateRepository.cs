@@ -11,7 +11,7 @@ public partial class SchedulingRepository
     private async Task<List<SchedulingItem>?> OrganizerCreate(HttpContext httpContext, DavResource resource, Principal organizerPrincipal, CollectionObject origin, VCalendarUnique currentCalendar)
     {
         List<SchedulingItem> result = [];
-        HashSet<string> toNotifyList = [];
+        HashSet<string> toNotifyList = [with(global::System.StringComparer.Ordinal)];
         if (currentCalendar.Reference is not null)
         {
             var attendees = await FilterAttendeesToInvite(httpContext, currentCalendar.Reference.Attendees.Value, organizerPrincipal, [], false);

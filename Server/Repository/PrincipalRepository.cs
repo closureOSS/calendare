@@ -203,7 +203,7 @@ public class PrincipalRepository
             })
             .OrderBy(u => u.DisplayName)
             .ToListAsync(cancellationToken: ct);
-        return [.. usr.ToView(query.CurrentUser.Id).DistinctBy(c => c.Uri)];
+        return [.. usr.ToView(query.CurrentUser.Id).DistinctBy(c => c.Uri, StringComparer.Ordinal)];
     }
 
     public async Task<PrincipalType?> GetPrincipalTypeAsync(string type, CancellationToken ct)

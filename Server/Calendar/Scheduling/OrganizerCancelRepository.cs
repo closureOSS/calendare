@@ -18,7 +18,7 @@ public partial class SchedulingRepository
             // organizer copy has no reference?? -> nothing can be done
             return result;
         }
-        HashSet<string> notifiedAttendees = [];
+        HashSet<string> notifiedAttendees = [with(global::System.StringComparer.Ordinal)];
         foreach (var ce in currentCalendar.EnumOccurrences())
         {
             foreach (var attendee in ce.Attendees.Value)

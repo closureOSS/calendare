@@ -66,7 +66,7 @@ public class SiteRepository
         }
         // TODO: [LONGTERM] This doesn't work for a large installation, we need to break up the
         //       request.
-        var locationKeys = await Db.ObjectBlob.Select(ob => ob.Location).ToHashSetAsync(ct);
+        var locationKeys = await Db.ObjectBlob.Select(ob => ob.Location).ToHashSetAsync(System.StringComparer.Ordinal, ct);
         await Storage.Cleanup(locationKeys, ct);
         return 0;
     }
