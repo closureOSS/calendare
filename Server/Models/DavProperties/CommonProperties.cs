@@ -473,7 +473,7 @@ public static partial class PropertiesDefinition
             {
                 var userRepository = ctx.RequestServices.GetRequiredService<UserRepository>();
                 var memberships = await userRepository.GetPrincipalMembershipsAsync(resource.Owner.Id, [CollectionSubType.CalendarProxyRead], ctx.RequestAborted);
-                SortedSet<string> members = [];
+                SortedSet<string> members = [with(global::System.StringComparer.Ordinal)];
                 memberships.ForEach(m => members.Add($"{resource.PathBase}/{m.Username}/"));
                 var grants = await userRepository.GetPrivilegesGrantedByAsync(resource.Owner.Id, transitive: true, ctx.RequestAborted);
                 var grantTypeFilter = new string[] { "R" };
@@ -493,7 +493,7 @@ public static partial class PropertiesDefinition
             GetValue = async (prop, qry, resource, ctx) =>
             {
                 var userRepository = ctx.RequestServices.GetRequiredService<UserRepository>();
-                SortedSet<string> members = [];
+                SortedSet<string> members = [with(global::System.StringComparer.Ordinal)];
                 var memberships = await userRepository.GetPrincipalMembershipsAsync(resource.Owner.Id, [CollectionSubType.CalendarProxyWrite], ctx.RequestAborted);
                 memberships.ForEach(m => members.Add($"{resource.PathBase}/{m.Username}/"));
                 var grants = await userRepository.GetPrivilegesGrantedByAsync(resource.Owner.Id, transitive: true, ctx.RequestAborted);
@@ -533,7 +533,7 @@ public static partial class PropertiesDefinition
                 {
                     return PropertyUpdateResult.NotFound;
                 }
-                var members = group.Members.Select(m => m.Uri).ToHashSet(StringComparer.Ordinal) ?? [];
+                var members = group.Members.Select(m => m.Uri).ToHashSet(StringComparer.Ordinal) ?? [with(global::System.StringComparer.Ordinal)];
                 // memberships are synthetically added based on the relationship (privileges)
                 var grants = await userRepository.GetPrivilegesGrantedToAsync(resource, transitive: false, ctx.RequestAborted);
                 var env = ctx.RequestServices.GetRequiredService<DavEnvironmentRepository>();

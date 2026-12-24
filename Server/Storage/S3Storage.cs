@@ -253,6 +253,10 @@ sealed class S3Storage(IOptions<S3StorageOptions> Options) : IDavStorage
         {
             keys.Add(new KeyVersion { Key = fn });
         }
+        if (keys.Count == 0)
+        {
+            return;
+        }
         var args = new DeleteObjectsRequest
         {
             BucketName = Options.Value.Bucket,

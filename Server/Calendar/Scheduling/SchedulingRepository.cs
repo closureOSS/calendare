@@ -17,7 +17,7 @@ public partial class SchedulingRepository
     private readonly UserRepository UserRepository;
     private readonly ResourceRepository ResourceRepository;
     private readonly ItemRepository ItemRepository;
-    public Dictionary<string, Principal> Addressbook { get; } = [];
+    public Dictionary<string, Principal> Addressbook { get; } = [with(global::System.StringComparer.Ordinal)];
 
     public SchedulingRepository(DavEnvironmentRepository env, UserRepository userRepository, ResourceRepository resourceRepository, ItemRepository itemRepository)
     {

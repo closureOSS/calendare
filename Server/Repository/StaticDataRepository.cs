@@ -9,7 +9,7 @@ public class StaticDataRepository
 {
     public Dictionary<PrincipalTypes, PrincipalType> PrincipalTypeList { get; } = [];
     public Dictionary<RelationshipTypes, GrantType> RelationshipTypeList { get; } = [];
-    public Dictionary<string, UsrCredentialType> UserAccessTypeList { get; } = [];
+    public Dictionary<string, UsrCredentialType> UserAccessTypeList { get; } = [with(global::System.StringComparer.Ordinal)];
 
     public StaticDataRepository()
     {
