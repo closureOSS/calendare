@@ -10,7 +10,7 @@
       "name": "MIT",
       "url": "https://mit-license.org/"
     },
-    "version": "0.8.1"
+    "version": "0.9.0"
   },
   "paths": {
     "/api/version": {
